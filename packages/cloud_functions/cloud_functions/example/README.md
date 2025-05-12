@@ -1,26 +1,27 @@
-# cloud_functions_example
+# cloud_functions_issue_17343_example
 
-Demonstrates how to use the cloud_functions plugin.
+Demonstrates https://github.com/firebase/flutterfire/issues/17343
 
-## Function
-
-This example assumes the existence of the following function:
-
-```
-import * as functions from 'firebase-functions';
-
-export const repeat = functions.https.onCall((data, context) => {
-  return {
-      repeat_message: data.message,
-      repeat_count: data.count + 1,
-  }
-});
+Run:
+```shell
+flutter build ipa --release --suppress-analytics
 ```
 
-This function accepts a message and count from the client and responds with
-the same message and an incremented count.
+and observe the following error:
+```
+Swift Compiler Error (Xcode): Extra argument 'app' in call
+<REDACTED>/.pub-cache/hosted/pub.dev/cloud_functions-5.5.0/ios/cloud_functions/Sources/cloud_functions/FirebaseFunctionsPlugin.swift:109:45
 
-## Getting Started
 
-For help getting started with Flutter, view our online
-[documentation](https://flutter.io/).
+Swift Compiler Error (Xcode): Extra argument 'app' in call
+<REDACTED>/.pub-cache/hosted/pub.dev/cloud_functions-5.5.0/ios/cloud_functions/Sources/cloud_functions/FirebaseFunctionsPlugin.swift:155:36
+
+
+Encountered error while archiving for device.
+```
+
+Compare the `Podfile.lock` with `Podfile.lock.bak` to see the difference with and without the offending dependencies:
+```
+pod 'FirebaseAppCheck'
+pod 'GoogleUtilities', :modular_headers => true
+```

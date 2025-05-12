@@ -6,17 +6,16 @@ import 'dart:core';
 import 'dart:io';
 
 import 'package:cloud_functions/cloud_functions.dart';
-import 'package:cloud_functions_example/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'firebase_options.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // You should have the Functions Emulator running locally to use it
   // https://firebase.google.com/docs/functions/local-emulator
@@ -41,16 +40,12 @@ class _MyAppState extends State<MyApp> {
 
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Firebase Functions Example'),
-        ),
+        appBar: AppBar(title: const Text('Firebase Functions Example')),
         body: Center(
           child: ListView.builder(
             itemCount: fruit.length,
             itemBuilder: (context, index) {
-              return ListTile(
-                title: Text('${fruit[index]}'),
-              );
+              return ListTile(title: Text('${fruit[index]}'));
             },
           ),
         ),
@@ -64,13 +59,13 @@ class _MyAppState extends State<MyApp> {
                   onPressed: () async {
                     // See .github/workflows/scripts/functions/src/index.ts for the example function we
                     // are using for this example
-                    HttpsCallable callable =
-                        FirebaseFunctions.instance.httpsCallable(
-                      'listFruit',
-                      options: HttpsCallableOptions(
-                        timeout: const Duration(seconds: 5),
-                      ),
-                    );
+                    HttpsCallable callable = FirebaseFunctions.instance
+                        .httpsCallable(
+                          'listFruit',
+                          options: HttpsCallableOptions(
+                            timeout: const Duration(seconds: 5),
+                          ),
+                        );
 
                     await callingFunction(callable, context);
                   },
@@ -83,8 +78,8 @@ class _MyAppState extends State<MyApp> {
                   onPressed: () async {
                     // See .github/workflows/scripts/functions/src/index.ts for the example function we
                     // are using for this example
-                    HttpsCallable callable =
-                        FirebaseFunctions.instance.httpsCallableFromUrl(
+                    HttpsCallable
+                    callable = FirebaseFunctions.instance.httpsCallableFromUrl(
                       'http://$localhostMapped:5001/flutterfire-e2e-tests/us-central1/listfruits2ndgen',
                       options: HttpsCallableOptions(
                         timeout: const Duration(seconds: 5),
@@ -118,11 +113,9 @@ class _MyAppState extends State<MyApp> {
         });
       });
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('ERROR: $e'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('ERROR: $e')));
     }
   }
 }

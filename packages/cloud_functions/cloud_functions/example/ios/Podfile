@@ -1,5 +1,6 @@
-# Uncomment this line to define a global platform for your project
-platform :ios, '13.0'
+source 'https://github.com/CocoaPods/Specs.git'
+
+platform :ios, '14.0'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
@@ -9,6 +10,12 @@ project 'Runner', {
   'Profile' => :release,
   'Release' => :release,
 }
+
+# BEGIN:cloud_functions_issue_17343_example
+# Removing this makes the application build successfully
+pod 'FirebaseAppCheck'
+pod 'GoogleUtilities', :modular_headers => true
+# END:cloud_functions_issue_17343_example
 
 def flutter_root
   generated_xcode_build_settings_path = File.expand_path(File.join('..', 'Flutter', 'Generated.xcconfig'), __FILE__)
@@ -33,6 +40,14 @@ target 'Runner' do
 end
 
 post_install do |installer|
+  # BEGIN:cloud_functions_issue_17343_example
+  # This is required for GoogleUtilities
+  installer.pods_project.build_configuration_list.build_configurations.each do
+       |configuration|
+         configuration.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+    end
+  # END:cloud_functions_issue_17343_example
+
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
   end
